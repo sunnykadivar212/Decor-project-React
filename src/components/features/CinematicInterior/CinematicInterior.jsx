@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FaStar, FaArrowRight, FaGem, FaDraftingCompass, FaMagic, FaWhatsapp } from 'react-icons/fa';
@@ -23,18 +24,19 @@ const CinematicInterior = () => {
     const textRef3 = useRef(null);
     const textRef4 = useRef(null);
 
-    const [loadedPercent, setLoadedPercent] = useState(0);
     const [isReady, setIsReady] = useState(false);
-    const [containerHeight, setContainerHeight] = useState('450vh');
+    const [containerHeight, setContainerHeight] = useState(() =>
+        typeof window !== 'undefined' && window.innerWidth <= 768 ? '180vh' : '450vh'
+    );
     const imagesRef = useRef([]);
     const frameIndexRef = useRef(0);
 
     useEffect(() => {
         const updateHeight = () => {
-            setContainerHeight(window.innerWidth <= 768 ? '180vh' : '450vh');
+            const nextHeight = window.innerWidth <= 768 ? '180vh' : '450vh';
+            setContainerHeight((prev) => (prev === nextHeight ? prev : nextHeight));
         };
-        updateHeight();
-        window.addEventListener('resize', updateHeight);
+        window.addEventListener('resize', updateHeight, { passive: true });
         return () => window.removeEventListener('resize', updateHeight);
     }, []);
 
@@ -45,26 +47,22 @@ const CinematicInterior = () => {
 
     useEffect(() => {
         const images = new Array(animationConfig.totalFrames);
-        let loadedCount = 0;
+        imagesRef.current = images;
         let isCancelled = false;
+        let preloadingStarted = false;
+        let idleId = null;
+        let timerId = null;
 
         const loadNextFrame = (index) => {
             if (isCancelled || index >= animationConfig.totalFrames) return;
 
             const img = new Image();
+            img.decoding = 'async';
             img.src = getFrameUrl(index);
-            
+
             const onLoadOrError = () => {
                 if (isCancelled) return;
-                
                 images[index] = img.complete && img.naturalHeight !== 0 ? img : (images[index - 1] || null);
-                loadedCount++;
-                setLoadedPercent(Math.floor((loadedCount / animationConfig.totalFrames) * 100));
-
-                if (loadedCount >= animationConfig.preloadCount && !isReady) {
-                    setIsReady(true);
-                }
-                
                 loadNextFrame(index + 1);
             };
 
@@ -72,23 +70,56 @@ const CinematicInterior = () => {
             img.onerror = onLoadOrError;
         };
 
+        const startBackgroundPreload = () => {
+            if (isCancelled || preloadingStarted) return;
+            preloadingStarted = true;
+            window.removeEventListener('scroll', startBackgroundPreload);
+            window.removeEventListener('pointerdown', startBackgroundPreload);
+            loadNextFrame(1);
+        };
+
+        const scheduleBackgroundPreload = () => {
+            if (isCancelled || preloadingStarted) return;
+            window.addEventListener('scroll', startBackgroundPreload, { passive: true, once: true });
+            window.addEventListener('pointerdown', startBackgroundPreload, { passive: true, once: true });
+
+            if ('requestIdleCallback' in window) {
+                idleId = window.requestIdleCallback(() => startBackgroundPreload(), { timeout: 2500 });
+            } else {
+                timerId = window.setTimeout(startBackgroundPreload, 1500);
+            }
+        };
+
         const firstImg = new Image();
         firstImg.src = getFrameUrl(0);
         firstImg.onload = () => {
             if (isCancelled) return;
             images[0] = firstImg;
-            loadedCount++;
-            imagesRef.current = images;
             setIsReady(true);
-            loadNextFrame(1);
+
+            // Defer remaining 239 frames until page load & idle/interaction so they don't block Speed Index
+            if (document.readyState === 'complete') {
+                scheduleBackgroundPreload();
+            } else {
+                window.addEventListener('load', scheduleBackgroundPreload, { once: true });
+            }
         };
         firstImg.onerror = () => {
-             console.error("Failed to load initial frame");
-             setIsReady(true);
-        }
+            if (isCancelled) return;
+            setIsReady(true);
+        };
 
         return () => {
             isCancelled = true;
+            window.removeEventListener('load', scheduleBackgroundPreload);
+            window.removeEventListener('scroll', startBackgroundPreload);
+            window.removeEventListener('pointerdown', startBackgroundPreload);
+            if (idleId !== null && 'cancelIdleCallback' in window) {
+                window.cancelIdleCallback(idleId);
+            }
+            if (timerId !== null) {
+                window.clearTimeout(timerId);
+            }
         };
     }, []);
 
@@ -100,8 +131,7 @@ const CinematicInterior = () => {
         const images = imagesRef.current;
 
         const resizeCanvas = () => {
-            // Full HD / High-DPI (Retina/4K) resolution scaling
-            const dpr = Math.max(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.floor(window.innerWidth * dpr);
             canvas.height = Math.floor(window.innerHeight * dpr);
             renderFrame(frameIndexRef.current);
@@ -110,7 +140,7 @@ const CinematicInterior = () => {
         const renderFrame = (index) => {
             const intIndex = Math.round(index);
             frameIndexRef.current = intIndex;
-            
+
             let imgToDraw = images[intIndex];
             if (!imgToDraw || !imgToDraw.complete) {
                 for (let i = intIndex; i >= 0; i--) {
@@ -122,7 +152,6 @@ const CinematicInterior = () => {
             }
 
             if (imgToDraw && imgToDraw.complete) {
-                // High Quality Scaling Quality for Crisp Full HD Detail
                 ctx.imageSmoothingEnabled = true;
                 ctx.imageSmoothingQuality = 'high';
 
@@ -131,12 +160,19 @@ const CinematicInterior = () => {
                 const ratio = Math.max(hRatio, vRatio);
                 const centerShift_x = (canvas.width - imgToDraw.width * ratio) / 2;
                 const centerShift_y = (canvas.height - imgToDraw.height * ratio) / 2;
-                
-                requestAnimationFrame(() => {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    ctx.drawImage(imgToDraw, 0, 0, imgToDraw.width, imgToDraw.height,
-                        centerShift_x, centerShift_y, imgToDraw.width * ratio, imgToDraw.height * ratio);
-                });
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(
+                    imgToDraw,
+                    0,
+                    0,
+                    imgToDraw.width,
+                    imgToDraw.height,
+                    centerShift_x,
+                    centerShift_y,
+                    imgToDraw.width * ratio,
+                    imgToDraw.height * ratio
+                );
             }
         };
 
@@ -157,15 +193,9 @@ const CinematicInterior = () => {
             })
         });
 
-        // ── INTRO ANIMATION: Show Slide 1 immediately on load (NO blur) ──
+        // Keep Slide 1 immediately visible on initial paint (zero LCP render delay)
         if (textRef1.current) {
-            gsap.set(textRef1.current, { opacity: 0, y: 60, scale: 0.97 });
-            gsap.to(textRef1.current, {
-                opacity: 1, y: 0, scale: 1,
-                duration: 1.4,
-                delay: 0.3,
-                ease: 'power3.out',
-            });
+            gsap.set(textRef1.current, { opacity: 1, y: 0, scale: 1 });
         }
 
         // Set other slides hidden initially
@@ -230,18 +260,18 @@ const CinematicInterior = () => {
                             <span className="eyebrow-dot" />
                             <span>India's Premium Decor Solutions</span>
                         </div>
-                        <h2>Transform Your<br />Space</h2>
+                        <h1>Transform Your<br />Space</h1>
                         <div className="overlay-accent-line" />
-                        <h3 className="overlay-subtitle">With Elegant Architectural Design</h3>
+                        <p className="overlay-subtitle">With Elegant Architectural Design</p>
                         <p className="overlay-desc">
                             "At Aangan, we don't just design interiors — we craft moods
                             and build timeless architectural spaces."
                         </p>
                         <div className="overlay-actions">
-                            <a href="/interior" className="cinematic-btn primary">
+                            <Link to="/interior" className="cinematic-btn primary">
                                 Explore Collections
                                 <FaArrowRight aria-hidden="true" />
-                            </a>
+                            </Link>
                             <a href="http://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products." target="_blank" rel="noopener noreferrer" className="cinematic-btn secondary">
                                 <FaWhatsapp aria-hidden="true" />
                                 WhatsApp Us
@@ -250,7 +280,7 @@ const CinematicInterior = () => {
                     </div>
                     
                     {/* Slide 2 */}
-                    <div className="overlay-text overlay-card" ref={textRef2}>
+                    <div className="overlay-text overlay-card overlay-card-secondary" ref={textRef2}>
                         <div className="overlay-eyebrow">
                             <span className="eyebrow-dot" />
                             <span>Artisanal Excellence</span>
@@ -269,7 +299,7 @@ const CinematicInterior = () => {
                     </div>
                     
                     {/* Slide 3 */}
-                    <div className="overlay-text overlay-card overlay-center" ref={textRef3}>
+                    <div className="overlay-text overlay-card overlay-center overlay-card-secondary" ref={textRef3}>
                         <div className="overlay-eyebrow">
                             <span className="eyebrow-dot" />
                             <span>Tailored Ambience</span>
@@ -283,7 +313,7 @@ const CinematicInterior = () => {
                     </div>
                     
                     {/* Slide 4 */}
-                    <div className="overlay-text overlay-card" ref={textRef4}>
+                    <div className="overlay-text overlay-card overlay-card-secondary" ref={textRef4}>
                         <div className="overlay-eyebrow">
                             <span className="eyebrow-dot" />
                             <span>Your Journey Begins</span>
@@ -295,10 +325,10 @@ const CinematicInterior = () => {
                             Speak with our master designers today.
                         </p>
                         <div className="overlay-actions">
-                            <a href="/contact" className="cinematic-btn primary">
+                            <Link to="/contact" className="cinematic-btn primary">
                                 Start Your Project
                                 <FaArrowRight aria-hidden="true" />
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>

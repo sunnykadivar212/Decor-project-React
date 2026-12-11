@@ -51,7 +51,7 @@
 .footer-desc {
   font-size: 0.9rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.72);
   margin-bottom: 1.75rem;
   max-width: 280px;
 }
@@ -238,25 +238,28 @@
 .contact-text {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.5rem;
   flex: 1;
 }
 
 .footer-contact a {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.5;
   text-decoration: none;
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.2rem 0;
   transition: color 0.2s;
 }
 
 .footer-contact .contact-address {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.6;
   margin: 0;
-  padding: 0;
+  padding: 0.2rem 0;
 }
 
 .footer-contact a:hover { color: var(--color-secondary); }
@@ -266,8 +269,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: #25D366;
-  color: white;
+  background: #0f7a3a;
+  color: #ffffff;
   padding: 0.65rem 1.4rem;
   border-radius: var(--radius-full);
   font-family: var(--font-accent);
@@ -280,10 +283,10 @@
 }
 
 .footer-whatsapp-btn:hover {
-  background: #1cb955;
-  color: white;
+  background: #0c6630;
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+  box-shadow: 0 6px 20px rgba(15, 122, 58, 0.35);
 }
 
 /* ── BOTTOM BAR ─── */
@@ -302,7 +305,7 @@
 
 .footer-bottom p {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.7);
   margin: 0;
 }
 
@@ -314,8 +317,9 @@
 
 .footer-bottom-links a {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
+  padding: 0.25rem 0;
   transition: color 0.2s;
 }
 

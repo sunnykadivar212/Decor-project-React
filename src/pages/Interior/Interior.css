@@ -300,14 +300,14 @@
 }
 
 /* CTA Section */
-.cta-section {
+.interior .cta-section {
   padding: var(--spacing-4xl) 0;
   background: var(--color-primary-dark);
   position: relative;
   overflow: hidden;
 }
 
-.cta-section::before {
+.interior .cta-section::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -318,7 +318,7 @@
   z-index: 1;
 }
 
-.cta-content {
+.interior .cta-content {
   position: relative;
   z-index: 2;
   text-align: center;
@@ -326,7 +326,7 @@
   margin: 0 auto;
 }
 
-.cta-content h2 {
+.interior .cta-content h2 {
   color: white;
   font-size: clamp(2.25rem, 5vw, 3.25rem);
   font-family: var(--font-heading);
@@ -335,7 +335,7 @@
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-.cta-content p {
+.interior .cta-content p {
   color: rgba(255, 255, 255, 0.85);
   font-size: 1.15rem;
   margin-bottom: var(--spacing-2xl);
@@ -345,34 +345,34 @@
   line-height: 1.7;
 }
 
-.cta-actions {
+.interior .cta-actions {
   display: flex !important;
   gap: var(--spacing-md);
   justify-content: center;
   flex-wrap: wrap;
 }
 
-.cta-actions .btn {
+.interior .cta-actions .btn {
   min-width: 220px;
 }
 
-.cta-actions .btn-primary {
+.interior .cta-actions .btn-primary {
   background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light));
   color: var(--color-primary-dark);
   box-shadow: 0 4px 15px rgba(201, 169, 97, 0.2);
 }
 
-.cta-actions .btn-primary:hover {
+.interior .cta-actions .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(201, 169, 97, 0.4);
 }
 
-.cta-actions .btn-outline {
+.interior .cta-actions .btn-outline {
   color: white;
   border-color: rgba(255, 255, 255, 0.4);
 }
 
-.cta-actions .btn-outline:hover {
+.interior .cta-actions .btn-outline:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: white;
   color: white;

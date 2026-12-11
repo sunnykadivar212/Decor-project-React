@@ -1,8 +1,10 @@
+import { lazy, Suspense } from 'react';
 import Header from '../components/layout/Header/Header';
 import Footer from '../components/layout/Footer/Footer';
 import ScrollToTop from '../components/layout/ScrollToTop/ScrollToTop';
 import BackToTop from '../components/layout/BackToTop/BackToTop';
-import ChatWidget from '../components/features/ChatWidget/ChatWidget';
+
+const ChatWidget = lazy(() => import('../components/features/ChatWidget/ChatWidget'));
 
 
 function MainLayout({ children }) {
@@ -17,7 +19,9 @@ function MainLayout({ children }) {
         </main>
         <Footer />
         <BackToTop />
-        <ChatWidget />
+        <Suspense fallback={null}>
+          <ChatWidget />
+        </Suspense>
       </div>
     </>
   );

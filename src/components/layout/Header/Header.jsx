@@ -103,7 +103,7 @@ function Header() {
         <div className="container-wide header-content">
           {/* Logo */}
           <Link to="/" className="logo" aria-label="Aangan Decor — Home">
-            <img src={logoDark} alt="Aangan Decor" className="logo-image" />
+            <img src={logoDark} alt="Aangan Decor" className="logo-image" width="76" height="47" />
           </Link>
 
           {/* Desktop Nav */}
@@ -184,7 +184,7 @@ function Header() {
               {/* Dedicated Top Bar inside Mobile Overlay */}
               <div className="mobile-overlay-header">
                 <Link to="/" onClick={() => setIsMobileMenuOpen(false)} aria-label="Aangan Decor — Home">
-                  <img src={logoDark} alt="Aangan Decor" className="logo-image overlay-logo" />
+                  <img src={logoDark} alt="Aangan Decor" className="logo-image overlay-logo" width="76" height="47" />
                 </Link>
                 <button
                   className="overlay-close-btn"

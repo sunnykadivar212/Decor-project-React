@@ -1,8 +1,6 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   FaArrowRight,
-  FaStar,
   FaCheckCircle,
   FaLeaf,
   FaTruck,
@@ -13,7 +11,6 @@ import {
 } from "react-icons/fa";
 import ScrollReveal from "../../components/common/ScrollReveal/ScrollReveal";
 import GradientButton from "../../components/common/GradientButton/GradientButton";
-import TestimonialsCarousel from "../../components/features/TestimonialsCarousel/TestimonialsCarousel";
 import HorizontalPortfolio from "../../components/features/HorizontalPortfolio/HorizontalPortfolio";
 import { optimizeImageUrl } from "../../utils/imageOptimizer";
 import CinematicInterior from "../../components/features/CinematicInterior/CinematicInterior";
@@ -66,13 +63,6 @@ const features = [
     title: "Eco-Conscious",
     text: "Sustainably sourced materials with minimal environmental impact"
   }
-];
-
-const stats = [
-  { value: "2+", label: "Years Experience" },
-  { value: "250+", label: "Projects Completed" },
-  { value: "200+", label: "Premium Products" },
-  { value: "97%", label: "Client Satisfaction" }
 ];
 
 function Home() {
@@ -152,7 +142,7 @@ function Home() {
                     </span>
                   </div>
                   <div className="feature-body">
-                    <h4>{feature.title}</h4>
+                    <h3>{feature.title}</h3>
                     <p>{feature.text}</p>
                   </div>
                 </div>

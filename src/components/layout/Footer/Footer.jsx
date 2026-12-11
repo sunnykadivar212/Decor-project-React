@@ -39,7 +39,7 @@ function Footer() {
             {/* ─ Brand Column */}
             <div className="footer-col footer-brand-col">
               <Link to="/" className="footer-logo">
-                <img src={logoDark} alt="Aangan Decor" />
+                <img src={logoDark} alt="Aangan Decor" width="76" height="47" />
               </Link>
               <p className="footer-desc">
                 Transforming spaces with premium interior and decorative solutions.
@@ -74,7 +74,7 @@ function Footer() {
 
             {/* ─ Quick Links */}
             <div className="footer-col">
-              <h4 className="footer-col-heading">Quick Links</h4>
+              <h2 className="footer-col-heading">Quick Links</h2>
               <ul className="footer-links">
                 {quickLinks.map((link) => (
                   <li key={link.path}>
@@ -86,7 +86,7 @@ function Footer() {
                 ))}
               </ul>
 
-              <h4 className="footer-col-heading" style={{ marginTop: '1.75rem' }}>Downloads</h4>
+              <h2 className="footer-col-heading" style={{ marginTop: '1.75rem' }}>Downloads</h2>
               <ul className="footer-links footer-download-links">
                 <li>
                   <a
@@ -105,7 +105,7 @@ function Footer() {
 
             {/* ─ Products */}
             <div className="footer-col">
-              <h4 className="footer-col-heading">Our Products</h4>
+              <h2 className="footer-col-heading">Our Products</h2>
               <ul className="footer-links footer-products">
                 {products.map((p) => (
                   <li key={p}>
@@ -118,7 +118,7 @@ function Footer() {
 
             {/* ─ Contact */}
             <div className="footer-col">
-              <h4 className="footer-col-heading">Get In Touch</h4>
+              <h2 className="footer-col-heading">Get In Touch</h2>
               <ul className="footer-contact">
                 <li>
                   <span className="contact-icon"><FaPhone /></span>
