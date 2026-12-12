@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaWhatsapp, FaExpand } from 'react-icons/fa';
 import PageHero from '../../components/common/PageHero/PageHero';
 import ImageGallery from '../../components/features/ImageGallery/ImageGallery';
 import LazyImage from '../../components/common/LazyImage/LazyImage';
+import SEO from '../../components/common/SEO/SEO';
 import { optimizeImageUrl } from '../../utils/imageOptimizer';
 import './ProductPage.css';
 
 function ProductPage({ title, description, image, gallery, features, pdfLink, color = 'primary', options = [], heroImage }) {
+  const { pathname } = useLocation();
   const [showGallery, setShowGallery] = useState(false);
   const [activeImage, setActiveImage] = useState(image);
   
@@ -35,6 +38,12 @@ function ProductPage({ title, description, image, gallery, features, pdfLink, co
 
   return (
     <div className={`product-page page-transition ${color}`}>
+      <SEO
+        title={title}
+        description={description}
+        image={optimizedActiveImage || image}
+        url={`https://aangangroup.in${pathname}`}
+      />
       {/* Hero Section */}
       <PageHero
         title={title}
