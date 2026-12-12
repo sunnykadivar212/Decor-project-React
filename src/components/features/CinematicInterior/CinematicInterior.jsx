@@ -272,7 +272,7 @@ const CinematicInterior = () => {
                                 Explore Collections
                                 <FaArrowRight aria-hidden="true" />
                             </Link>
-                            <a href="http://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products." target="_blank" rel="noopener noreferrer" className="cinematic-btn secondary">
+                            <a href="https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products." target="_blank" rel="noopener noreferrer" className="cinematic-btn secondary">
                                 <FaWhatsapp aria-hidden="true" />
                                 WhatsApp Us
                             </a>

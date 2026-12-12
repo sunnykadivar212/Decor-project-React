@@ -151,6 +151,18 @@ function Decorative() {
       category: "furniture"
     },
     {
+      title: "Wall Clocks",
+      description:
+        "Artisanal wall clocks blending precision timekeeping with sculptural styling",
+      image: optimizeImageUrl(
+        "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786295361/images_8_td5bnk.jpg",
+        { width: 700 }
+      ),
+      features: ["Silent Sweep", "Artisanal Frames", "Precision Quartz"],
+      link: "/decorative/clocks",
+      category: "decor"
+    },
+    {
       title: "Center Tables",
       description:
         "Charming center and coffee tables to complete your living room",
@@ -282,7 +294,7 @@ function Decorative() {
                         Details <FaArrowRight />
                       </Link>
                       <a
-                        href={`http://wa.me/917069621777?text=Hi, I'm interested in ${product.title}`}
+                        href={`https://wa.me/917069621777?text=Hi, I'm interested in ${product.title}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="action-pill whatsapp"
@@ -311,7 +323,7 @@ function Decorative() {
               </p>
               <div className="cta-actions">
                 <a
-                  href="http://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
+                  href="https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary"

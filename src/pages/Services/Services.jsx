@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { FaPaintBrush, FaRulerCombined, FaTruck, FaTools, FaLightbulb, FaHandshake, FaKey, FaDraftingCompass, FaCube } from 'react-icons/fa';
 import PageHero from '../../components/common/PageHero/PageHero';
 import ScrollReveal from '../../components/common/ScrollReveal/ScrollReveal';
@@ -98,7 +99,6 @@ function Services() {
                 <AnimatedCard 
                   tiltEnabled={true}
                   className={`service-card ${service.link ? 'service-card-clickable' : ''}`}
-                  onClick={service.link ? () => window.location.href = service.link : undefined}
                 >
                   <div className="service-icon glow-primary">{service.icon}</div>
                   <h3>{service.title}</h3>
@@ -109,9 +109,9 @@ function Services() {
                     ))}
                   </ul>
                   {service.link && (
-                    <div className="service-link">
+                    <Link to={service.link} className="service-link" style={{ display: 'block', textDecoration: 'none' }}>
                       Learn More →
-                    </div>
+                    </Link>
                   )}
                 </AnimatedCard>
               </ScrollReveal>
@@ -140,7 +140,7 @@ function Services() {
               <ScrollReveal key={item.step} direction="right" delay={index * 0.15}>
                 <div className="process-item glass-card-light">
                   <div className="process-step gradient-text-gold">{item.step}</div>
-                  <h4>{item.title}</h4>
+                  <h3>{item.title}</h3>
                   <p>{item.description}</p>
                 </div>
               </ScrollReveal>
@@ -158,20 +158,20 @@ function Services() {
               <h2>Ready to Get Started?</h2>
               <p>Let's discuss how we can help transform your space with our premium materials and services</p>
               <div className="cta-actions">
-                <GradientButton 
-                  variant="secondary" 
-                  size="large"
-                  onClick={() => window.location.href = 'http://wa.me/917069630777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products.'}
+                <a
+                  href="https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  Contact Us Now
-                </GradientButton>
-                <GradientButton 
-                  variant="outline" 
-                  size="large"
-                  onClick={() => window.location.href = '/contact'}
-                >
-                  Request a Quote
-                </GradientButton>
+                  <GradientButton variant="secondary" size="large">
+                    Contact Us Now
+                  </GradientButton>
+                </a>
+                <Link to="/contact">
+                  <GradientButton variant="outline" size="large">
+                    Request a Quote
+                  </GradientButton>
+                </Link>
               </div>
             </div>
           </ScrollReveal>

@@ -13,14 +13,41 @@ function getSitemapUrls() {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1].trim());
 }
 
+function normalizeTargetUrls(rawArgs, baseOrigin) {
+  return rawArgs.map((arg) => {
+    if (/^https?:\/\//i.test(arg)) return arg.trim();
+    const cleaned = arg.startsWith('/') ? arg : `/${arg}`;
+    return `${baseOrigin}${cleaned}`;
+  });
+}
+
+async function submitSingleUrl(targetUrl, key, keyLocation) {
+  const endpoint = new URL('https://api.indexnow.org/indexnow');
+  endpoint.searchParams.set('url', targetUrl);
+  endpoint.searchParams.set('key', key);
+  endpoint.searchParams.set('keyLocation', keyLocation);
+
+  const res = await fetch(endpoint);
+  const body = await res.text();
+  if (!res.ok) {
+    throw new Error(`IndexNow submission failed for ${targetUrl} (${res.status} ${res.statusText}): ${body}`);
+  }
+  console.log(`IndexNow accepted ${targetUrl} (HTTP ${res.status} ${res.statusText}).`);
+}
+
 async function submitIndexNow() {
-  const urlList = getSitemapUrls();
-  if (urlList.length === 0) {
+  const args = process.argv.slice(2);
+  const streamMode = args.includes('--stream');
+  const urlArgs = args.filter((a) => !a.startsWith('--'));
+
+  const sitemapUrls = getSitemapUrls();
+  if (sitemapUrls.length === 0) {
     throw new Error('No URLs found in public/sitemap.xml');
   }
 
+  const baseUrl = new URL(sitemapUrls[0]);
+  const host = baseUrl.host;
   const key = fs.readFileSync(keyFilePath, 'utf-8').trim();
-  const host = new URL(urlList[0]).host;
   const keyLocation = `https://${host}/${keyFileName}`;
 
   const keyRes = await fetch(keyLocation);
@@ -30,6 +57,16 @@ async function submitIndexNow() {
   const liveKey = (await keyRes.text()).trim();
   if (liveKey !== key) {
     throw new Error(`Live key mismatch at ${keyLocation}`);
+  }
+
+  const urlList =
+    urlArgs.length > 0 ? normalizeTargetUrls(urlArgs, baseUrl.origin) : sitemapUrls;
+
+  if (urlList.length === 1 || streamMode) {
+    for (const targetUrl of urlList) {
+      await submitSingleUrl(targetUrl, key, keyLocation);
+    }
+    return;
   }
 
   const res = await fetch('https://api.indexnow.org/indexnow', {

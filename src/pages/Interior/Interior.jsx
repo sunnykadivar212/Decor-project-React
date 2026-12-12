@@ -66,7 +66,7 @@ function Interior() {
         { width: 700 }
       ),
       features: ["Ventilation", "Privacy", "Modern Design"],
-      link: "/louvers"
+      link: "/categories/louvers"
     },
     {
       title: "Aangan Veneers",
@@ -210,7 +210,7 @@ function Interior() {
                         Details <FaArrowRight />
                       </Link>
                       <a
-                        href={`http://wa.me/917069630777?text=Hi, I'm interested in ${product.title}`}
+                        href={`https://wa.me/917069621777?text=Hi, I'm interested in ${product.title}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="action-pill whatsapp"
@@ -240,7 +240,7 @@ function Interior() {
               </p>
               <div className="cta-actions">
                 <a
-                  href="http://wa.me/917069630777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
+                  href="https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary"

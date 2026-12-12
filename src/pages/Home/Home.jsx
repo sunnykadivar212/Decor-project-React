@@ -200,7 +200,7 @@ function Home() {
                     </GradientButton>
                   </a>
                   <a 
-                    href="http://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products." 
+                    href="https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products." 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="cta-whatsapp-btn"

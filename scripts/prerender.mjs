@@ -63,8 +63,11 @@ function assertValidHtml(route, html) {
   if (descLen < 70 || descLen > 155) {
     throw new Error(`[prerender] ${route}: meta description length ${descLen} outside 70-155 chars`);
   }
-  if (canonicalCount !== 1) {
-    throw new Error(`[prerender] ${route}: expected 1 <link rel="canonical">, found ${canonicalCount}`);
+  if (canonicalCount !== (route === '/404' ? 0 : 1)) {
+    throw new Error(`[prerender] ${route}: expected ${route === '/404' ? 0 : 1} <link rel="canonical">, found ${canonicalCount}`);
+  }
+  if (route === '/404' && !/content=["']noindex,\s*follow["']/i.test(html)) {
+    throw new Error(`[prerender] ${route}: expected noindex robots meta tag on 404 page`);
   }
   if (!hasH1) {
     throw new Error(`[prerender] ${route}: missing <h1> in pre-rendered HTML`);
@@ -77,9 +80,9 @@ function assertValidHtml(route, html) {
 async function prerender() {
   const templatePath = path.join(distDir, 'index.html');
   const template = fs.readFileSync(templatePath, 'utf-8');
-  const routes = getRoutesFromSitemap();
+  const routes = [...getRoutesFromSitemap(), '/404'];
 
-  if (routes.length === 0) {
+  if (routes.length <= 1) {
     throw new Error('No routes found in public/sitemap.xml');
   }
 

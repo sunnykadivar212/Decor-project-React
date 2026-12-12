@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaChevronDown, FaSearch } from 'react-icons/fa';
 import PageHero from '../../components/common/PageHero/PageHero';
@@ -100,6 +101,19 @@ function FAQ() {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: allQuestions.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <div className="faq-page page-transition">
       <SEO
@@ -107,15 +121,13 @@ function FAQ() {
         description="Find answers to common questions about our products, services, delivery and more at Aangan Decor."
         keywords="faq, questions, help, support, aangan decor"
         url="https://aangangroup.in/faq"
+        structuredData={faqSchema}
       />
 
       <PageHero
         title="Frequently Asked Questions"
         subtitle="Find answers to common questions about our products and services"
-        breadcrumbs={[
-          { label: 'Home', path: '/' },
-          { label: 'FAQ', path: '/faq' }
-        ]}
+        breadcrumbs={[{ label: 'FAQ' }]}
       />
 
       <section className="faq-content section-padding">
@@ -134,7 +146,7 @@ function FAQ() {
           {/* FAQ List */}
           {filteredQuestions ? (
             <div className="faq-search-results">
-              <h3>{filteredQuestions.length} results found</h3>
+              <h2>{filteredQuestions.length} results found</h2>
               {filteredQuestions.map((item) => (
                 <motion.div
                   key={item.index}
@@ -170,7 +182,7 @@ function FAQ() {
             <div className="faq-categories">
               {faqData.map((category, catIndex) => (
                 <div key={catIndex} className="faq-category">
-                  <h3 className="category-title">{category.category}</h3>
+                  <h2 className="category-title">{category.category}</h2>
                   {category.questions.map((item, qIndex) => {
                     const index = `${catIndex}-${qIndex}`;
                     return (
@@ -212,9 +224,9 @@ function FAQ() {
 
           {/* Contact CTA */}
           <div className="faq-cta">
-            <h3>Still have questions?</h3>
+            <h2>Still have questions?</h2>
             <p>Can't find the answer you're looking for? Our team is here to help.</p>
-            <a href="/contact" className="btn btn-primary">Contact Us</a>
+            <Link to="/contact" className="btn btn-primary">Contact Us</Link>
           </div>
         </div>
       </section>

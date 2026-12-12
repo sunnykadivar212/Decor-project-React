@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaKey, FaClipboardCheck, FaUsers, FaClock, FaCheckCircle, FaTools, FaPaintBrush, FaHardHat, FaChartLine, FaHandshake, FaArrowRight, FaDownload } from 'react-icons/fa';
 import ScrollReveal from '../../components/common/ScrollReveal/ScrollReveal';
@@ -185,9 +186,11 @@ function TurnkeyProjects() {
            <h2>Ready to Build?</h2>
            <p>Let's discuss your upcoming project. Our experts are ready to guide you.</p>
            <div className="cta-btn-group" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <GradientButton size="large" onClick={() => window.location.href='/contact'}>
-                 Book Consultation <FaArrowRight style={{marginLeft: '10px'}}/>
-              </GradientButton>
+              <Link to="/contact">
+                <GradientButton size="large">
+                   Book Consultation <FaArrowRight style={{marginLeft: '10px'}}/>
+                </GradientButton>
+              </Link>
            </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ export const INTERIOR_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285240/IMG_1471_weqifn.jpg",
     features: ["Waterproof", "Termite Resistant", "Multiple Thickness"],
-    link: "/aangan-plywood"
+    link: "/interior/aangan-plywood"
   },
   {
     id: "plain-laminate",
@@ -16,7 +16,7 @@ export const INTERIOR_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786286545/2011_12x24_kxtljl.jpg",
     features: ["Scratch Resistant", "Easy Maintenance", "Wide Color Range"],
-    link: "/aangan-plain-laminate"
+    link: "/interior/aangan-plain-laminate"
   },
   {
     id: "mocco-laminate",
@@ -25,7 +25,7 @@ export const INTERIOR_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786286573/DG-9_sc2aye.jpg",
     features: ["Unique Textures", "Premium Finish", "Durable Surface"],
-    link: "/aangan-mocco-laminate"
+    link: "/interior/aangan-mocco-laminate"
   },
   {
     id: "acrylic",
@@ -34,7 +34,7 @@ export const INTERIOR_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786261716/IMG_1433_nzvzbe.jpg",
     features: ["High Gloss", "UV Resistant", "Multiple Colors"],
-    link: "/aangan-acrylic"
+    link: "/interior/aangan-acrylic"
   },
   {
     id: "louvers",
@@ -43,7 +43,7 @@ export const INTERIOR_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285211/IMG_1418_gm2afb.jpg",
     features: ["Ventilation", "Privacy", "Modern Design"],
-    link: "/louvers"
+    link: "/categories/louvers"
   }
 ];
 
@@ -55,7 +55,7 @@ export const DECORATIVE_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786287129/il_794xN.2688857519_ahre_anrxzz.jpg",
     features: ["Handcrafted", "Multiple Sizes", "Custom Colors"],
-    link: "/mandala-art"
+    link: "/decorative/mandala-art"
   },
   {
     id: "decorative-accents",
@@ -64,7 +64,7 @@ export const DECORATIVE_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285463/1000093065_xipp2m.jpg",
     features: ["Unique Designs", "Premium Materials", "Easy Installation"],
-    link: "/aangan-decorative"
+    link: "/decorative/aangan-decorative"
   },
   {
     id: "plants",
@@ -73,7 +73,7 @@ export const DECORATIVE_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285456/1000093059_lqm9ku.jpg",
     features: ["Low Maintenance", "Air Purifying", "Various Sizes"],
-    link: "/plants"
+    link: "/decorative/plants"
   },
   {
     id: "wall-art",
@@ -82,7 +82,7 @@ export const DECORATIVE_PRODUCTS = [
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786287755/71vDD2QGl-L_wbkz2d.jpg",
     features: ["Modern Designs", "Gallery Quality", "Ready to Hang"],
-    link: "/wall-art"
+    link: "/decorative/wall-art"
   }
 ];
 
@@ -92,35 +92,35 @@ export const SHOP_CATEGORIES = [
     description: "Premium quality plywood for all applications",
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285320/IMG_1505_llxmkb.jpg",
-    link: "/plywood"
+    link: "/categories/plywood"
   },
   {
     title: "Laminates",
     description: "Wide range of decorative laminates",
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786286573/DG-08_nqur4o.jpg",
-    link: "/laminate"
+    link: "/categories/laminate"
   },
   {
     title: "Acrylic",
     description: "High-quality acrylic sheets and panels",
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786261721/IMG_1437_ivdosu.jpg",
-    link: "/aangan-acrylic"
+    link: "/interior/aangan-acrylic"
   },
   {
     title: "Louvers",
     description: "Modern louver designs for ventilation",
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285201/IMG_1412_oonk08.jpg",
-    link: "/louvers"
+    link: "/categories/louvers"
   },
   {
     title: "Mandala Art",
     description: "Intricate handcrafted mandala designs",
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786288447/il_794xN.4114148167_shj0-300x225_abyzzk.jpg",
-    link: "/mandala-art"
+    link: "/decorative/mandala-art"
   },
   {
     title: "Decorative",
@@ -134,6 +134,6 @@ export const SHOP_CATEGORIES = [
     description: "Beautiful indoor plants for your space",
     image:
       "https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285379/1000093023_l7moih.jpg",
-    link: "/plants"
+    link: "/decorative/plants"
   }
 ];

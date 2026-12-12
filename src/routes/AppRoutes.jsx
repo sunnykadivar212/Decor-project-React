@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 
 // ── EAGER: Main & Home (critical path)
 import Home from '../pages/Home/Home';
@@ -68,14 +68,14 @@ function AppRoutes() {
     <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* ── MAIN PAGES ── */}
-        <Route path="/"              element={<Home />} />
-        <Route path="/about"         element={<About />} />
-        <Route path="/about-us"      element={<About />} />
-        <Route path="/services"      element={<Services />} />
-        <Route path="/services-detail" element={<Services />} />
+        <Route path="/"                 element={<Home />} />
+        <Route path="/about"            element={<About />} />
+        <Route path="/about-us"         element={<Navigate to="/about" replace />} />
+        <Route path="/services"         element={<Services />} />
+        <Route path="/services-detail"  element={<Navigate to="/services" replace />} />
         <Route path="/turnkey-projects" element={<TurnkeyProjects />} />
-        <Route path="/contact"       element={<Contact />} />
-        <Route path="/contact-us"    element={<Contact />} />
+        <Route path="/contact"          element={<Contact />} />
+        <Route path="/contact-us"       element={<Navigate to="/contact" replace />} />
 
         {/* ── CATEGORY PAGES ── */}
         <Route path="/interior"      element={<Interior />} />
@@ -104,7 +104,7 @@ function AppRoutes() {
         <Route path="/interior/false-ceiling"         element={<FalseCeiling />} />
 
         {/* ── DECORATIVE PRODUCT PAGES ── */}
-        <Route path="/decorative/plants"           element={<Plants />} />
+        <Route path="/decorative/plants"            element={<Plants />} />
         <Route path="/decorative/aangan-decorative" element={<AanganDecorative />} />
         <Route path="/decorative/mandala-art"       element={<MandalaArt />} />
         <Route path="/decorative/wall-art"          element={<WallArt />} />
@@ -118,32 +118,32 @@ function AppRoutes() {
         <Route path="/decorative/dining-tables"     element={<DiningTables />} />
         <Route path="/decorative/center-tables"     element={<CenterTables />} />
 
-        {/* ── LEGACY ROUTES ── */}
-        <Route path="/aangan-plywood"        element={<AanganPlywood />} />
-        <Route path="/aangan-plain-laminate" element={<AanganPlainLaminate />} />
-        <Route path="/aangan-mocco-laminate" element={<AanganMoccoLaminate />} />
-        <Route path="/aangan-acrylic"        element={<AanganAcrylic />} />
-        <Route path="/veneer"                element={<Veneer />} />
-        <Route path="/pu-wall-panel"         element={<PUWallPanel />} />
-        <Route path="/moulding-patti"        element={<MouldingPatti />} />
-        <Route path="/false-ceiling"         element={<FalseCeiling />} />
-        <Route path="/plants"                element={<Plants />} />
-        <Route path="/aangan-decorative"     element={<AanganDecorative />} />
-        <Route path="/mandala-art"           element={<MandalaArt />} />
-        <Route path="/wall-art"              element={<WallArt />} />
-        <Route path="/clocks"                element={<Clocks />} />
-        <Route path="/artifacts"             element={<Artifacts />} />
-        <Route path="/designer-mirrors"      element={<DesignerMirrors />} />
-        <Route path="/designer-lights"       element={<DesignerLights />} />
-        <Route path="/designer-sofas"        element={<DesignerSofas />} />
-        <Route path="/curtains"              element={<Curtains />} />
-        <Route path="/designer-chairs"       element={<DesignerChairs />} />
-        <Route path="/dining-tables"         element={<DiningTables />} />
-        <Route path="/center-tables"         element={<CenterTables />} />
-        <Route path="/laminate"              element={<Laminate />} />
-        <Route path="/louvers"               element={<Louvers />} />
-        <Route path="/plywood"               element={<PlywoodCategory />} />
-        <Route path="/hardware"              element={<Hardware />} />
+        {/* ── LEGACY ROUTE REDIRECTS ── */}
+        <Route path="/aangan-plywood"        element={<Navigate to="/interior/aangan-plywood" replace />} />
+        <Route path="/aangan-plain-laminate" element={<Navigate to="/interior/aangan-plain-laminate" replace />} />
+        <Route path="/aangan-mocco-laminate" element={<Navigate to="/interior/aangan-mocco-laminate" replace />} />
+        <Route path="/aangan-acrylic"        element={<Navigate to="/interior/aangan-acrylic" replace />} />
+        <Route path="/veneer"                element={<Navigate to="/interior/veneer" replace />} />
+        <Route path="/pu-wall-panel"         element={<Navigate to="/interior/pu-wall-panel" replace />} />
+        <Route path="/moulding-patti"        element={<Navigate to="/interior/moulding-patti" replace />} />
+        <Route path="/false-ceiling"         element={<Navigate to="/interior/false-ceiling" replace />} />
+        <Route path="/plants"                element={<Navigate to="/decorative/plants" replace />} />
+        <Route path="/aangan-decorative"     element={<Navigate to="/decorative/aangan-decorative" replace />} />
+        <Route path="/mandala-art"           element={<Navigate to="/decorative/mandala-art" replace />} />
+        <Route path="/wall-art"              element={<Navigate to="/decorative/wall-art" replace />} />
+        <Route path="/clocks"                element={<Navigate to="/decorative/clocks" replace />} />
+        <Route path="/artifacts"             element={<Navigate to="/decorative/artifacts" replace />} />
+        <Route path="/designer-mirrors"      element={<Navigate to="/decorative/designer-mirrors" replace />} />
+        <Route path="/designer-lights"       element={<Navigate to="/decorative/designer-lights" replace />} />
+        <Route path="/designer-sofas"        element={<Navigate to="/decorative/designer-sofas" replace />} />
+        <Route path="/curtains"              element={<Navigate to="/decorative/curtains" replace />} />
+        <Route path="/designer-chairs"       element={<Navigate to="/decorative/designer-chairs" replace />} />
+        <Route path="/dining-tables"         element={<Navigate to="/decorative/dining-tables" replace />} />
+        <Route path="/center-tables"         element={<Navigate to="/decorative/center-tables" replace />} />
+        <Route path="/laminate"              element={<Navigate to="/categories/laminate" replace />} />
+        <Route path="/louvers"               element={<Navigate to="/categories/louvers" replace />} />
+        <Route path="/plywood"               element={<Navigate to="/categories/plywood" replace />} />
+        <Route path="/hardware"              element={<Navigate to="/categories/hardware" replace />} />
 
         {/* ── 404 ── */}
         <Route path="*" element={<NotFound />} />

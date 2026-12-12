@@ -72,7 +72,7 @@ function Contact() {
       icon: <FaWhatsapp />,
       title: 'WhatsApp',
       details: '+91 70696 21777',
-      link: 'http://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products.',
+      link: 'https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products.',
     },
     {
       icon: <FaEnvelope />,
@@ -127,7 +127,7 @@ function Contact() {
                       >
                         <div className="contact-icon glow-primary">{info.icon}</div>
                         <div className="contact-details">
-                          <h4>{info.title}</h4>
+                          <h3>{info.title}</h3>
                           <p>{info.details}</p>
                         </div>
                       </a>

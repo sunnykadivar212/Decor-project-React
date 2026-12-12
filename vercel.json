@@ -1,11 +1,35 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/((?!assets/|frames/|catalogs/|\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|4a1216cea0344b20a147d856aaaa5d3e\\.txt$|favicon\\.svg$).*)",
-      "destination": "/"
-    }
+  "redirects": [
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/services-detail", "destination": "/services", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/aangan-plywood", "destination": "/interior/aangan-plywood", "permanent": true },
+    { "source": "/aangan-plain-laminate", "destination": "/interior/aangan-plain-laminate", "permanent": true },
+    { "source": "/aangan-mocco-laminate", "destination": "/interior/aangan-mocco-laminate", "permanent": true },
+    { "source": "/aangan-acrylic", "destination": "/interior/aangan-acrylic", "permanent": true },
+    { "source": "/veneer", "destination": "/interior/veneer", "permanent": true },
+    { "source": "/pu-wall-panel", "destination": "/interior/pu-wall-panel", "permanent": true },
+    { "source": "/moulding-patti", "destination": "/interior/moulding-patti", "permanent": true },
+    { "source": "/false-ceiling", "destination": "/interior/false-ceiling", "permanent": true },
+    { "source": "/plants", "destination": "/decorative/plants", "permanent": true },
+    { "source": "/aangan-decorative", "destination": "/decorative/aangan-decorative", "permanent": true },
+    { "source": "/mandala-art", "destination": "/decorative/mandala-art", "permanent": true },
+    { "source": "/wall-art", "destination": "/decorative/wall-art", "permanent": true },
+    { "source": "/clocks", "destination": "/decorative/clocks", "permanent": true },
+    { "source": "/artifacts", "destination": "/decorative/artifacts", "permanent": true },
+    { "source": "/designer-mirrors", "destination": "/decorative/designer-mirrors", "permanent": true },
+    { "source": "/designer-lights", "destination": "/decorative/designer-lights", "permanent": true },
+    { "source": "/designer-sofas", "destination": "/decorative/designer-sofas", "permanent": true },
+    { "source": "/curtains", "destination": "/decorative/curtains", "permanent": true },
+    { "source": "/designer-chairs", "destination": "/decorative/designer-chairs", "permanent": true },
+    { "source": "/dining-tables", "destination": "/decorative/dining-tables", "permanent": true },
+    { "source": "/center-tables", "destination": "/decorative/center-tables", "permanent": true },
+    { "source": "/laminate", "destination": "/categories/laminate", "permanent": true },
+    { "source": "/louvers", "destination": "/categories/louvers", "permanent": true },
+    { "source": "/plywood", "destination": "/categories/plywood", "permanent": true },
+    { "source": "/hardware", "destination": "/categories/hardware", "permanent": true }
   ],
   "headers": [
     {

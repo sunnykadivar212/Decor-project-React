@@ -36,13 +36,58 @@ function ProductPage({ title, description, metaDescription, image, gallery, feat
   };
   const category = categoryMap[color] || { label: 'Interior', link: '/interior' };
 
+  const pageUrl = `https://aangangroup.in${pathname}`;
+  const productImage = optimizedActiveImage || image;
+
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: title,
+        description: metaDescription || description,
+        image: productImage,
+        url: pageUrl,
+        brand: {
+          '@type': 'Brand',
+          name: 'Aangan Decor',
+        },
+        category: category.label,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://aangangroup.in/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: category.label,
+            item: `https://aangangroup.in${category.link}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className={`product-page page-transition ${color}`}>
       <SEO
         title={title}
         description={metaDescription || description}
-        image={optimizedActiveImage || image}
-        url={`https://aangangroup.in${pathname}`}
+        image={productImage}
+        url={pageUrl}
+        structuredData={productSchema}
       />
       {/* Hero Section */}
       <PageHero
@@ -121,7 +166,7 @@ function ProductPage({ title, description, metaDescription, image, gallery, feat
 
               <div className="editorial-actions">
                 <a
-                  href="http://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
+                  href="https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="editorial-btn primary"
@@ -161,7 +206,7 @@ function ProductPage({ title, description, metaDescription, image, gallery, feat
                       />
                     </div>
                     <div className="option-info">
-                      <h4>{option.name}</h4>
+                      <h3>{option.name}</h3>
                       {option.description && <p>{option.description}</p>}
                     </div>
                   </motion.div>

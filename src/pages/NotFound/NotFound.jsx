@@ -1,11 +1,17 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaHome, FaSearch, FaArrowLeft } from 'react-icons/fa';
+import { FaHome, FaSearch } from 'react-icons/fa';
+import SEO from '../../components/common/SEO/SEO';
 import './NotFound.css';
 
 function NotFound() {
   return (
     <div className="not-found page-transition">
+      <SEO
+        title="404 - Page Not Found"
+        description="The requested page could not be found on Aangan Decor. Return to our homepage or browse our interior and decorative product collections."
+        noindex={true}
+      />
       <div className="not-found-content">
         <motion.div
           className="not-found-animation"

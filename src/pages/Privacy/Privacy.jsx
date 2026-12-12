@@ -15,10 +15,7 @@ function Privacy() {
       <PageHero
         title="Privacy Policy"
         subtitle="How we collect, use and protect your information"
-        breadcrumbs={[
-          { label: 'Home', path: '/' },
-          { label: 'Privacy Policy', path: '/privacy-policy' }
-        ]}
+        breadcrumbs={[{ label: 'Privacy Policy' }]}
       />
 
       <section className="privacy-content section-padding">
@@ -128,8 +125,8 @@ function Privacy() {
               <p>If you have any questions or concerns about this Privacy Policy, please contact us:</p>
               <ul className="contact-list">
                 <li><strong>Email:</strong> aangandecor7@gmail.com</li>
-                <li><strong>Phone:</strong> +91 70696 30777</li>
-                <li><strong>Address:</strong> Umiya Circle, Sanala Rd, Patel Colony, Vaibhav Nagar Society, Sanala, Morbi, Gujarat 363641</li>
+                <li><strong>Phone:</strong> +91 70696 21777</li>
+                <li><strong>Address:</strong> 3rd Floor, Sky Tower, Upper Sanket India, Nr. Umiya Circle, Morbi, Gujarat 363641</li>
               </ul>
             </div>
           </div>

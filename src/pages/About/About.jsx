@@ -10,7 +10,7 @@ import './About.css';
 
 function About() {
   const stats = [
-    { icon: <FaAward />, number: '2+', label: 'Years Experience' },
+    { icon: <FaAward />, number: '15+', label: 'Years Experience' },
     { icon: <FaCheckCircle />, number: '250+', label: 'Projects Completed' },
     { icon: <FaUsers />, number: '240+', label: 'Happy Clients' },
     { icon: <FaHeart />, number: '97%', label: 'Client Satisfaction' },

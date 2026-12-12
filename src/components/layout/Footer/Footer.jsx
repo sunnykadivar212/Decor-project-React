@@ -7,23 +7,34 @@ import './Footer.css';
 const quickLinks = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About Us' },
+  { path: '/services', label: 'Our Services' },
   { path: '/turnkey-projects', label: 'Turnkey Projects' },
   { path: '/interior', label: 'Interior Items' },
   { path: '/decorative', label: 'Decorative Items' },
+  { path: '/faq', label: 'FAQ' },
   { path: '/contact', label: 'Contact Us' },
 ];
 
 const products = [
-  'Plywood & MDF', 'Laminates', 'Acrylic Sheets',
-  'Veneer', 'PU Wall Panels', 'False Ceiling',
-  'Mandala Art', 'Designer Mirrors', 'Designer Lights',
-  'Artifacts', 'Clocks', 'Curtains',
+  { label: 'Plywood & MDF', path: '/categories/plywood' },
+  { label: 'Laminates', path: '/categories/laminate' },
+  { label: 'Louvers', path: '/categories/louvers' },
+  { label: 'Hardware & Fittings', path: '/categories/hardware' },
+  { label: 'Acrylic Sheets', path: '/interior/aangan-acrylic' },
+  { label: 'Veneer', path: '/interior/veneer' },
+  { label: 'PU Wall Panels', path: '/interior/pu-wall-panel' },
+  { label: 'False Ceiling', path: '/interior/false-ceiling' },
+  { label: 'Mandala Art', path: '/decorative/mandala-art' },
+  { label: 'Designer Mirrors', path: '/decorative/designer-mirrors' },
+  { label: 'Designer Lights', path: '/decorative/designer-lights' },
+  { label: 'Wall Clocks', path: '/decorative/clocks' },
+  { label: 'Decorative Range', path: '/categories/decorative' },
 ];
 
 const socials = [
   { href: 'https://www.facebook.com/p/Aangan-decor-61593430621152/', icon: <FaFacebook />, label: 'Facebook', color: '#1877F2' },
   { href: 'https://www.instagram.com/aangan__decor', icon: <FaInstagram />, label: 'Instagram', color: '#E1306C' },
-  { href: 'http://wa.me/917069630777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products.', icon: <FaWhatsapp />, label: 'WhatsApp', color: '#25D366' },
+  { href: 'https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products.', icon: <FaWhatsapp />, label: 'WhatsApp', color: '#25D366' },
   { href: 'https://linkedin.com', icon: <FaLinkedin />, label: 'LinkedIn', color: '#0A66C2' },
 ];
 
@@ -108,9 +119,11 @@ function Footer() {
               <h2 className="footer-col-heading">Our Products</h2>
               <ul className="footer-links footer-products">
                 {products.map((p) => (
-                  <li key={p}>
-                    <span className="footer-product-dot" aria-hidden="true" />
-                    <span>{p}</span>
+                  <li key={p.path}>
+                    <Link to={p.path}>
+                      <FaArrowRight aria-hidden="true" />
+                      {p.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -150,7 +163,7 @@ function Footer() {
               </ul>
 
               <a
-                href="http://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
+                href="https://wa.me/917069621777?text=Hi!%20I%27m%20interested%20in%20Aangan%20Decor%20products."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-whatsapp-btn"

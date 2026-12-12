@@ -258,7 +258,7 @@
   transform: scale(1.08);
 }
 
-.option-info h4 {
+.option-info h3 {
   font-family: var(--font-heading);
   font-size: 1.1rem;
   margin-bottom: 0.25rem;
