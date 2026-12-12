@@ -4,6 +4,7 @@ import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaPaperPlane } from 'r
 import PageHero from '../../components/common/PageHero/PageHero';
 import ScrollReveal from '../../components/common/ScrollReveal/ScrollReveal';
 import GradientButton from '../../components/common/GradientButton/GradientButton';
+import SEO from '../../components/common/SEO/SEO';
 import './Contact.css';
 
 function Contact() {
@@ -89,6 +90,11 @@ function Contact() {
 
   return (
     <div className="contact page-transition">
+      <SEO
+        title="Contact Us"
+        description="Book a free interior consultation with Aangan Decor in Morbi, Gujarat. Call +91 70696 21777 or send an inquiry online."
+        url="https://aangangroup.in/contact"
+      />
       {/* Hero Section */}
       <PageHero
         title="Get In Touch"

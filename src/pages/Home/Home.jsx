@@ -15,6 +15,7 @@ import HorizontalPortfolio from "../../components/features/HorizontalPortfolio/H
 import { optimizeImageUrl } from "../../utils/imageOptimizer";
 import CinematicInterior from "../../components/features/CinematicInterior/CinematicInterior";
 import LazyImage from "../../components/common/LazyImage/LazyImage";
+import SEO from "../../components/common/SEO/SEO";
 import "./Home.css";
 
 const categories = [
@@ -68,6 +69,11 @@ const features = [
 function Home() {
   return (
     <div className="home">
+      <SEO
+        title="Aangan Decor | Premium Interiors & Art"
+        description="Aangan Decor — India's premium interior and decorative solutions. Transform your space with elegant design, premium laminates, mandala art, and bespoke furniture."
+        url="https://aangangroup.in/"
+      />
       {/* ── CINEMATIC HERO ─────────────────────────────── */}
       <CinematicInterior />
 

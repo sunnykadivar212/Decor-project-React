@@ -4,6 +4,7 @@ import ScrollReveal from '../../components/common/ScrollReveal/ScrollReveal';
 import AnimatedCard from '../../components/common/AnimatedCard/AnimatedCard';
 import GradientButton from '../../components/common/GradientButton/GradientButton';
 import { optimizeImageUrl } from '../../utils/imageOptimizer';
+import SEO from '../../components/common/SEO/SEO';
 import './Services.css';
 
 function Services() {
@@ -67,6 +68,11 @@ function Services() {
 
   return (
     <div className="services page-transition">
+      <SEO
+        title="Our Services"
+        description="Explore Aangan Decor's 2D planning, 3D visualization, material curation, and end-to-end turnkey interior design services."
+        url="https://aangangroup.in/services"
+      />
       {/* Hero Section */}
       <PageHero
         title="Our Services"

@@ -7,6 +7,7 @@ import ScrollReveal from "../../components/common/ScrollReveal/ScrollReveal";
 import QuoteModal from "../../components/features/QuoteModal/QuoteModal";
 import LazyImage from "../../components/common/LazyImage/LazyImage";
 import { optimizeImageUrl } from "../../utils/imageOptimizer";
+import SEO from "../../components/common/SEO/SEO";
 import "./Decorative.css";
 
 function Decorative() {
@@ -170,6 +171,11 @@ function Decorative() {
 
   return (
     <div className="decorative page-transition">
+      <SEO
+        title="Decorative Items"
+        description="Discover Aangan Decor's handcrafted mandala art, wall art, designer mirrors, lighting, clocks, artifacts, curtains, and bespoke furniture."
+        url="https://aangangroup.in/decorative"
+      />
       {/* Hero Section */}
       <PageHero
         title="Decorative Items"

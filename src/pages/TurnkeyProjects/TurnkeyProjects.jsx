@@ -5,6 +5,7 @@ import AnimatedCard from '../../components/common/AnimatedCard/AnimatedCard';
 import GradientButton from '../../components/common/GradientButton/GradientButton';
 import { optimizeImageUrl } from '../../utils/imageOptimizer';
 import { DOWNLOAD_RESOURCES } from '../../constants/downloads';
+import SEO from '../../components/common/SEO/SEO';
 import './TurnkeyProjects.css';
 
 function TurnkeyProjects() {
@@ -51,6 +52,11 @@ function TurnkeyProjects() {
 
   return (
     <div className="turnkey-page">
+      <SEO
+        title="Turnkey Projects"
+        description="End-to-end residential and commercial turnkey interior execution by Aangan Decor — from concept and 3D planning to final handover."
+        url="https://aangangroup.in/turnkey-projects"
+      />
       {/* Immersive Hero Section */}
       <section className="turnkey-hero">
         <div className="hero-bg-overlay"></div>

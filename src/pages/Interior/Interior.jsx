@@ -6,6 +6,7 @@ import ScrollReveal from "../../components/common/ScrollReveal/ScrollReveal";
 import QuoteModal from "../../components/features/QuoteModal/QuoteModal";
 import LazyImage from "../../components/common/LazyImage/LazyImage";
 import { optimizeImageUrl } from "../../utils/imageOptimizer";
+import SEO from "../../components/common/SEO/SEO";
 import "./Interior.css";
 
 function Interior() {
@@ -131,6 +132,11 @@ function Interior() {
 
   return (
     <div className="interior page-transition">
+      <SEO
+        title="Interior Items"
+        description="Browse Aangan Decor's ISI-grade interior materials: plywood, plain and mocco laminates, acrylic sheets, veneers, PU wall panels, and false ceilings."
+        url="https://aangangroup.in/interior"
+      />
       {/* Hero Section */}
       <PageHero
         title="Interior Items"

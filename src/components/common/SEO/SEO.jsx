@@ -4,7 +4,7 @@ function SEO({
   title = 'Aangan Decor - Premium Interior & Decorative Solutions',
   description = 'Transform your spaces with Aangan Decor\'s premium plywood, laminates and decorative items. Quality materials and exceptional craftsmanship since 2015.',
   keywords = 'interior design, plywood, laminates, decorative items, mandala art, home decor, aangan decor',
-  image = '/og-image.jpg',
+  image = 'https://aangangroup.in/frames/frame_00001.jpg',
   url = 'https://aangangroup.in',
   type = 'website'
 }) {

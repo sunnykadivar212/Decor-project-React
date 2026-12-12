@@ -1,32 +1,3 @@
 {
-  "version": "1.0",
-  "name": "Aangan Decor",
-  "description": "India's premium interior and decorative solutions — plywood, laminates, acrylics, veneers, mandala art, and bespoke furniture.",
-  "url": "https://aangangroup.in",
-  "resources": [
-    {
-      "name": "llms.txt",
-      "type": "llms-txt",
-      "url": "https://aangangroup.in/llms.txt",
-      "description": "LLM-friendly site index and collection links"
-    },
-    {
-      "name": "Sitemap",
-      "type": "sitemap",
-      "url": "https://aangangroup.in/sitemap.xml",
-      "description": "Full XML sitemap of product and category pages"
-    },
-    {
-      "name": "Interior Collection",
-      "type": "catalog",
-      "url": "https://aangangroup.in/interior",
-      "description": "Architectural interior materials and surfaces"
-    },
-    {
-      "name": "Decorative Collection",
-      "type": "catalog",
-      "url": "https://aangangroup.in/decorative",
-      "description": "Handcrafted decor, lighting, and bespoke furniture"
-    }
-  ]
+  "entries": []
 }

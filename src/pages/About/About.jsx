@@ -5,6 +5,7 @@ import AnimatedCard from '../../components/common/AnimatedCard/AnimatedCard';
 import { optimizeImageUrl } from '../../utils/imageOptimizer';
 import LazyImage from '../../components/common/LazyImage/LazyImage';
 import { DOWNLOAD_RESOURCES } from '../../constants/downloads';
+import SEO from '../../components/common/SEO/SEO';
 import './About.css';
 
 function About() {
@@ -36,6 +37,11 @@ function About() {
 
   return (
     <div className="about page-transition">
+      <SEO
+        title="About Us"
+        description="Learn about Aangan Decor — delivering ISI-grade plywood, laminates, decorative art, and turnkey interior craftsmanship from Morbi, Gujarat."
+        url="https://aangangroup.in/about"
+      />
       {/* Hero Section */}
       <PageHero
         title="About Aangan Decor"
