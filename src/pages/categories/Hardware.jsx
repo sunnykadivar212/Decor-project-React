@@ -2,6 +2,7 @@ import { FaTools, FaDoorClosed, FaGripHorizontal, FaScroll } from 'react-icons/f
 import PageHero from '../../components/common/PageHero/PageHero';
 import ScrollReveal from '../../components/common/ScrollReveal/ScrollReveal';
 import AnimatedCard from '../../components/common/AnimatedCard/AnimatedCard';
+import SEO from '../../components/common/SEO/SEO';
 import './Hardware.css';
 
 function Hardware() {
@@ -58,6 +59,11 @@ function Hardware() {
 
   return (
     <div className="hardware-category page-transition">
+      <SEO
+        title="Hardware & Materials"
+        description="Complete interior hardware solutions from Aangan Decor — door locks, concealed hinges, hydraulic closers, drawer channels, handles, adhesives, and fasteners."
+        url="https://aangangroup.in/categories/hardware"
+      />
       <PageHero
         title="Hardware & Materials"
         subtitle="Quality hardware where every detail is carefully curated to reflect seamless execution and deliver timeless interiors"

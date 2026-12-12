@@ -97,7 +97,7 @@ function ProductFilter({
 
       {/* Filter Panel */}
       <AnimatePresence>
-        {(isFilterOpen || window.innerWidth > 768) && (
+        {(isFilterOpen || (typeof window !== 'undefined' && window.innerWidth > 768)) && (
           <motion.div
             className="filter-panel"
             initial={{ height: 0, opacity: 0 }}

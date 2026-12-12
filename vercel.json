@@ -1,8 +1,10 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/((?!assets/|frames/|catalogs/|\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|4a1216cea0344b20a147d856aaaa5d3e\\.txt$|favicon\\.svg$).*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [

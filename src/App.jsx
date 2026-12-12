@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Lenis from 'lenis';
 import MainLayout from './layouts/MainLayout';
@@ -9,7 +9,7 @@ import './App.css';
 const CustomCursor = lazy(() => import('./components/layout/CustomCursor/CustomCursor'));
 const isPointerFine = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 
-function App() {
+export function AppShell({ helmetContext }) {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -36,18 +36,24 @@ function App() {
   }, []);
 
   return (
-    <HelmetProvider>
-      <Router>
-        <MainLayout>
-          <AppRoutes />
-        </MainLayout>
-        {isPointerFine && (
-          <Suspense fallback={null}>
-            <CustomCursor />
-          </Suspense>
-        )}
-      </Router>
+    <HelmetProvider context={helmetContext}>
+      <MainLayout>
+        <AppRoutes />
+      </MainLayout>
+      {isPointerFine && (
+        <Suspense fallback={null}>
+          <CustomCursor />
+        </Suspense>
+      )}
     </HelmetProvider>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
 
