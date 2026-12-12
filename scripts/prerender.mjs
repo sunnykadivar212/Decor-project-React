@@ -35,9 +35,19 @@ function buildHeadTags(helmet) {
     .join('\n    ');
 }
 
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
 function assertValidHtml(route, html) {
   const titleCount = (html.match(/<title[\s>]/gi) || []).length;
-  const descCount = (html.match(/<meta[^>]+name=["']description["']/gi) || []).length;
+  const descMatches = html.match(/<meta[^>]+name=["']description["'][^>]*>/gi) || [];
+  const descCount = descMatches.length;
   const canonicalCount = (html.match(/<link[^>]+rel=["']canonical["']/gi) || []).length;
   const hasH1 = /<h1[\s>]/i.test(html);
   const hasLoader = html.includes('class="spinner"');
@@ -47,6 +57,11 @@ function assertValidHtml(route, html) {
   }
   if (descCount !== 1) {
     throw new Error(`[prerender] ${route}: expected 1 <meta name="description">, found ${descCount}`);
+  }
+  const contentMatch = descMatches[0].match(/content=["']([^"']*)["']/i);
+  const descLen = contentMatch ? decodeHtmlEntities(contentMatch[1]).length : 0;
+  if (descLen < 70 || descLen > 155) {
+    throw new Error(`[prerender] ${route}: meta description length ${descLen} outside 70-155 chars`);
   }
   if (canonicalCount !== 1) {
     throw new Error(`[prerender] ${route}: expected 1 <link rel="canonical">, found ${canonicalCount}`);

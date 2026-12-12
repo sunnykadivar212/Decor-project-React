@@ -1,4 +1,4 @@
-﻿import ProductPage from "./ProductPage";
+import ProductPage from "./ProductPage";
 
 function AanganPlainLaminate() {
   const laminateOptions = [
@@ -32,6 +32,7 @@ function AanganPlainLaminate() {
     <ProductPage
       title="Aangan Plain Laminate"
       description="Refined simplicity meets durability. Our plain laminates offer a curated palette of solid colors with multiple finishing options for contemporary interiors."
+      metaDescription="Durable plain laminates by Aangan Decor featuring a curated palette of solid colors and finishes for contemporary furniture and interiors."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786286545/2011_12x24_kxtljl.jpg"
       features={[
         "Vivid solid color collection",

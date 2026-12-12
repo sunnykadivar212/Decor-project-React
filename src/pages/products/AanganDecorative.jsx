@@ -1,4 +1,4 @@
-﻿import ProductPage from "./ProductPage";
+import ProductPage from "./ProductPage";
 
 function AanganDecorative() {
   const decorativeOptions = [
@@ -32,6 +32,7 @@ function AanganDecorative() {
     <ProductPage
       title="Aangan Decorative"
       description="Elevate your space with our exclusive collection of decorative elements. From sophisticated wall panels to intricate louvers, we provide the accents that transform a house into a home."
+      metaDescription="Exclusive decorative wall panels, louvers, and architectural accents from Aangan Decor crafted to elevate modern residential and commercial spaces."
       image="https://images.unsplash.com/photo-1615529182906-134d193ef2d5?w=1200&q=80"
       features={[
         "Exclusive artisanal designs",

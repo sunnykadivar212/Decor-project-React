@@ -32,6 +32,7 @@ function Veneer() {
     <ProductPage
       title="Aangan Veneers"
       description="Veneer is a thin layer of natural wood applied to surfaces to give furniture and interiors a premium, elegant wooden finish while maintaining cost-effectiveness and durability."
+      metaDescription="Natural wood veneers by Aangan Decor — thin, durable timber layers that give furniture and interiors a rich, elegant wooden finish."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786298835/images_54_lq8yjj.jpg"
       features={[
         "100% natural wood decorative surface",

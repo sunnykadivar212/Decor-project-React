@@ -32,6 +32,7 @@ function Clocks() {
     <ProductPage
       title="Wall Clocks"
       description="More than just timekeepers. Our curated collection of wall clocks combines precision engineering with artisanal design to create functional art for your walls."
+      metaDescription="Artisanal designer wall clocks from Aangan Decor blending precision engineering with sculptural styling to create functional statement art."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786295361/images_8_td5bnk.jpg"
       features={[
         "Silent sweep quartz movement (No Ticking)",

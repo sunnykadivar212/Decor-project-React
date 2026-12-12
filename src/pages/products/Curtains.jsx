@@ -32,6 +32,7 @@ function Curtains() {
     <ProductPage
       title="Designer Curtains"
       description="Frame your view with elegance. Our custom curtains are made from the world's finest textiles, offering both functional light control and unparalleled aesthetic appeal."
+      metaDescription="Custom luxury curtains by Aangan Decor tailored from fine textiles for balanced light control, privacy, and refined window styling."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786295606/images_11_c7dpmq.jpg"
       features={[
         "Custom-made to your exact measurements",

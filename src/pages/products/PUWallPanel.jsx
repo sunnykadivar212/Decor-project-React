@@ -33,6 +33,7 @@ function PUWallPanel() {
     <ProductPage
       title="PU Wall Panels"
       description="PU (Polyurethane) Wall Panels are Decorative wall coverings made from high-density polyurethane. Ideal for both interior and exterior applications, they offer an easy-to-install, cost-effective alternative to real stone, with excellent resistance to moisture, weather and impact."
+      metaDescription="Lightweight, moisture- and weather-resistant PU Wall Panels from Aangan Decor — realistic 3D stone and brick textures for interior and exterior walls."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1790606084/images_wgivjn.jpg"
       features={[
         "High-density premium Polyurethane composition",

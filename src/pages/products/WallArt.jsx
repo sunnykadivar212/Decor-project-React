@@ -5,6 +5,7 @@ function WallArt() {
     <ProductPage
       title="Wall Art Collection"
       description="Curated wall art pieces for modern spaces. A sophisticated range of artistic elements focusing on modern aesthetics and tactile surfaces that define luxury spaces."
+      metaDescription="Curated luxury wall art by Aangan Decor featuring contemporary aesthetics, handcrafted textures, and statement pieces for modern interiors."
       image="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
       features={[
         'Classic wood grain textures',

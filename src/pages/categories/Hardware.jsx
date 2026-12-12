@@ -61,7 +61,7 @@ function Hardware() {
     <div className="hardware-category page-transition">
       <SEO
         title="Hardware & Materials"
-        description="Complete interior hardware solutions from Aangan Decor — door locks, concealed hinges, hydraulic closers, drawer channels, handles, adhesives, and fasteners."
+        description="Complete interior hardware from Aangan Decor — door locks, concealed hinges, hydraulic closers, drawer channels, handles, and adhesives."
         url="https://aangangroup.in/categories/hardware"
       />
       <PageHero

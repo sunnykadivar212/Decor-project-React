@@ -1,4 +1,4 @@
-﻿import ProductPage from "./ProductPage";
+import ProductPage from "./ProductPage";
 
 function AanganMoccoLaminate() {
   const moccoOptions = [
@@ -32,6 +32,7 @@ function AanganMoccoLaminate() {
     <ProductPage
       title="Aangan Mocco Laminate"
       description="Where texture defines character. The Mocco collection features advanced embossed levels that replicate stone, fabric and exotic woods with stunning realism."
+      metaDescription="Explore Aangan Mocco Laminates — deeply embossed textures that replicate natural stone, fabric, and exotic wood grains with stunning realism."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786286573/DG-08_nqur4o.jpg"
       features={[
         "Deep synchronized textures",

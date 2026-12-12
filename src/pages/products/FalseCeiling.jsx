@@ -36,6 +36,7 @@ function FalseCeiling() {
     <ProductPage
       title="False Ceiling & ACP"
       description="Transform your space with elegant POP designs and weather-resistant ACP sheets. ACP (Aluminium Composite Panel) sheets are lightweight, durable cladding materials, perfect for building facades. POP (Plaster of Paris) ceilings blend modern trends with timeless charm to add depth, style and character to any interior."
+      metaDescription="Custom POP false ceilings and weather-resistant ACP cladding sheets by Aangan Decor — lightweight, durable designs with integrated LED lighting."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786297500/images_43_zw8t4m.jpg"
       features={[
         "ACP (Aluminium Composite Panel) sheets are lightweight, durable and highly weather-resistant",

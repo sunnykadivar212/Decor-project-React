@@ -71,7 +71,7 @@ function Home() {
     <div className="home">
       <SEO
         title="Aangan Decor | Premium Interiors & Art"
-        description="Aangan Decor — India's premium interior and decorative solutions. Transform your space with elegant design, premium laminates, mandala art, and bespoke furniture."
+        description="Aangan Decor — India's premium interior and decorative solutions. Explore ISI-grade laminates, plywood, mandala art, and bespoke furniture."
         url="https://aangangroup.in/"
       />
       {/* ── CINEMATIC HERO ─────────────────────────────── */}

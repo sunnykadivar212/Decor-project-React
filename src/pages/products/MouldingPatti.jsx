@@ -28,6 +28,7 @@ function MouldingPatti() {
     <ProductPage
       title="Moulding Patti"
       description="Moulding Patti is a decorative trim used to enhance the edges, corners and transitions of walls, ceilings, doors or furniture. Made from materials like wood, PVC or WPC, it adds a stylish finish while concealing gaps and joints. Ideal for both modern and traditional interiors."
+      metaDescription="Decorative Moulding Patti trims in wood, PVC, WPC, and metallic finishes by Aangan Decor to frame walls, ceilings, doors, and furniture edges."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1790427498/images_2_ur4vft.jpg"
       features={[
         'Premium decorative trim for walls, ceilings and luxury furniture',

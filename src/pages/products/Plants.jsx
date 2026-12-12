@@ -32,6 +32,7 @@ function Plants() {
     <ProductPage
       title="Indoor Plants"
       description="Breathe life into your home. Our collection of premium indoor plants and exotic greenery is curated to improve air quality and add a refreshing natural touch to your decor."
+      metaDescription="Curated indoor plants and exotic greenery from Aangan Decor to refresh living spaces, boost air quality, and bring natural elegance indoors."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285465/1000093071_vamppm.jpg"
       features={[
         "Healthy and well-established plants",

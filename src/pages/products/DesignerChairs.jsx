@@ -32,6 +32,7 @@ function DesignerChairs() {
     <ProductPage
       title="Designer Chairs"
       description="Elevate your seating experience with our designer collection. From iconic lounge chairs to ergonomic office solutions, we bring together world-class comfort and design."
+      metaDescription="Designer lounge, accent, and ergonomic chairs from Aangan Decor combining sculpted aesthetics with lasting comfort for homes and offices."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786295884/images_16_ewyyfr.jpg"
       features={[
         "Ergonomically designed for long-term comfort",

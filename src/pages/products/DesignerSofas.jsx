@@ -32,6 +32,7 @@ function DesignerSofas() {
     <ProductPage
       title="Designer Sofas"
       description="Where comfort meets artistry. Our designer sofas are handcrafted with premium textiles and ergonomic frames to become the centerpiece of your luxury living room."
+      metaDescription="Handcrafted designer sofas from Aangan Decor featuring premium upholstery and ergonomic frames built to anchor luxury living rooms."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786296635/images_34_w1cebm.jpg"
       features={[
         "High-density premium foam cushioning",

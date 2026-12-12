@@ -32,6 +32,7 @@ function DesignerMirrors() {
     <ProductPage
       title="Designer Mirrors"
       description="Reflect your style. Our designer mirrors aren't just for checking your appearance; they are designed to amplify light and add depth to your most cherished spaces."
+      metaDescription="Designer decorative mirrors by Aangan Decor crafted to amplify natural light, enhance spatial depth, and complement luxury interiors."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786296416/images_25_zmhvfr.jpg"
       features={[
         "High-definition distortion-free glass",

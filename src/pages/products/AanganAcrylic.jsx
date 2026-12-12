@@ -1,4 +1,4 @@
-﻿import ProductPage from "./ProductPage";
+import ProductPage from "./ProductPage";
 
 function AanganAcrylic() {
   const acrylicOptions = [
@@ -32,6 +32,7 @@ function AanganAcrylic() {
     <ProductPage
       title="Aangan Acrylic"
       description="The ultimate in high-gloss luxury. Our premium Acrylic sheets offer incredible depth of color and a flawless, mirror-like finish for high-end cabinetry and panels."
+      metaDescription="High-gloss Aangan Acrylic sheets with deep color clarity, scratch resistance, and a mirror-like finish for luxury kitchens, wardrobes, and panels."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786261727/IMG_1439_ldwy6s.jpg"
       features={[
         "Unmatched high-gloss depth",

@@ -9,7 +9,7 @@ import SEO from '../../components/common/SEO/SEO';
 import { optimizeImageUrl } from '../../utils/imageOptimizer';
 import './ProductPage.css';
 
-function ProductPage({ title, description, image, gallery, features, pdfLink, color = 'primary', options = [], heroImage }) {
+function ProductPage({ title, description, metaDescription, image, gallery, features, pdfLink, color = 'primary', options = [], heroImage }) {
   const { pathname } = useLocation();
   const [showGallery, setShowGallery] = useState(false);
   const [activeImage, setActiveImage] = useState(image);
@@ -40,7 +40,7 @@ function ProductPage({ title, description, image, gallery, features, pdfLink, co
     <div className={`product-page page-transition ${color}`}>
       <SEO
         title={title}
-        description={description}
+        description={metaDescription || description}
         image={optimizedActiveImage || image}
         url={`https://aangangroup.in${pathname}`}
       />

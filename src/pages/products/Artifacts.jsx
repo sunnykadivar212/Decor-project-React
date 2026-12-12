@@ -32,6 +32,7 @@ function Artifacts() {
     <ProductPage
       title="Luxury Artifacts"
       description="The finishing touch for a perfect interior. Our collection of luxury artifacts features hand-selected pieces that tell a story of craftsmanship and sophisticated taste."
+      metaDescription="Hand-selected luxury artifacts and decorative sculptures from Aangan Decor to add character, craftsmanship, and finishing elegance to any room."
       image="https://res.cloudinary.com/dbuoua4q1/image/upload/v1786285454/1000093060_qbtwtz.jpg"
       features={[
         "Handpicked from global master artisans",
